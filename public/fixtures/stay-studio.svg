@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#F2EDE4"/>
+  <rect x="0" y="560" width="1200" height="240" fill="#BFA88F"/>
+  <!-- Studio arch window -->
+  <path d="M160 490 L160 220 A160 160 0 0 1 480 220 L480 490 Z" fill="#D8E1DC"/>
+  <line x1="320" y1="60" x2="320" y2="490" stroke="#F2EDE4" stroke-width="10"/>
+  <line x1="160" y1="280" x2="480" y2="280" stroke="#F2EDE4" stroke-width="10"/>
+  <!-- Minimalist bed -->
+  <rect x="560" y="455" width="500" height="130" rx="16" fill="#FFFFFF"/>
+  <rect x="560" y="515" width="500" height="75" rx="12" fill="#2A4A42"/>
+  <rect x="595" y="415" width="140" height="55" rx="12" fill="#E7DFD2"/>
+  <rect x="755" y="415" width="140" height="55" rx="12" fill="#E7DFD2"/>
+  <!-- Warm pendant light -->
+  <line x1="810" y1="0" x2="810" y2="190" stroke="#2D2926" stroke-width="4"/>
+  <path d="M745 240 Q810 175 875 240 Z" fill="#C98A5B"/>
+</svg>

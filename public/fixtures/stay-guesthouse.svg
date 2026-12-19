@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#DDE6E1"/>
+  <rect x="0" y="540" width="1200" height="260" fill="#78917F"/>
+  <!-- Guest house courtyard facade -->
+  <rect x="210" y="210" width="780" height="350" rx="10" fill="#F6F1E7"/>
+  <polygon points="170,220 600,90 1030,220" fill="#3B4D45"/>
+  <!-- Warm glowing doors & windows -->
+  <rect x="520" y="355" width="160" height="205" rx="8" fill="#9A6C48"/>
+  <rect x="285" y="310" width="150" height="135" rx="6" fill="#F2DCA6"/>
+  <rect x="765" y="310" width="150" height="135" rx="6" fill="#F2DCA6"/>
+  <!-- Courtyard path -->
+  <polygon points="520,560 680,560 790,800 410,800" fill="#DDD2C2"/>
+  <circle cx="170" cy="510" r="65" fill="#4A6B58"/>
+  <circle cx="1030" cy="510" r="65" fill="#4A6B58"/>
+</svg>

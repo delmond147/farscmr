@@ -1,0 +1,171 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #f7f6fb;
+  --color-canvas-warm: #f1eff8;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #fcfbfe;
+  --color-ink: #11102b;
+  --color-muted: #565872;
+  --color-border-subtle: #e5e3f1;
+  --color-accent: #1b174a;
+  --color-accent-hover: #120f35;
+  --color-accent-soft: #f0edff;
+  --color-violet: #4f46e5;
+  --color-violet-dark: #3730a3;
+  --color-champagne: #c59b5f;
+  --color-champagne-soft: #fbf6ec;
+  --color-noir-indigo: #0e0c26;
+  --color-whatsapp: #128c7e;
+  --color-whatsapp-hover: #0d6e63;
+  --color-warm: #d97706;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(
+    ellipse 85% 45% at 50% -8%,
+    rgba(79, 70, 229, 0.065),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(79, 70, 229, 0.16);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-accent);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.shadow-card {
+  box-shadow:
+    0 20px 50px -24px rgba(17, 16, 43, 0.12),
+    0 4px 16px -6px rgba(17, 16, 43, 0.05);
+}
+
+.shadow-card-hover {
+  box-shadow:
+    0 28px 64px -22px rgba(27, 23, 74, 0.18),
+    0 8px 24px -8px rgba(79, 70, 229, 0.09);
+}
+
+.shadow-pill {
+  box-shadow:
+    0 24px 60px -16px rgba(17, 16, 43, 0.24),
+    0 4px 18px -4px rgba(79, 70, 229, 0.16);
+}
+
+.btn-violet-gradient {
+  background-image: linear-gradient(135deg, #5449eb 0%, #2d258f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 24px -8px rgba(45, 37, 143, 0.45);
+}
+
+.btn-violet-gradient:hover {
+  background-image: linear-gradient(135deg, #473ce0 0%, #231c78 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 14px 28px -8px rgba(45, 37, 143, 0.55);
+}
+
+.btn-indigo-luxury {
+  background-image: linear-gradient(135deg, #221d5c 0%, #110e33 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 24px -10px rgba(17, 14, 51, 0.45);
+}
+
+.btn-indigo-luxury:hover {
+  background-image: linear-gradient(135deg, #2b2570 0%, #171345 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 28px -10px rgba(17, 14, 51, 0.55);
+}
+
+.bg-noir-indigo-mesh {
+  background-color: #0e0c26;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(99, 91, 255, 0.22), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(197, 155, 95, 0.12), transparent 45%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeUpReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: fadeUpReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-reveal-delay-1 {
+  animation: fadeUpReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-reveal-delay-2 {
+  animation: fadeUpReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}

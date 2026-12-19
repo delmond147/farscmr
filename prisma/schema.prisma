@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Local development uses SQLite.
+// For PostgreSQL in production, change `provider = "postgresql"` and update DATABASE_URL.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SiteSettings {
+  id                         String   @id @default("default")
+  businessName               String   @default("FastAndReliableServiceCameroon (FARScmr)")
+  tagline                    String   @default("Personalized accommodation sourcing and freshly prepared food via WhatsApp.")
+  logoMediaId                String?
+  logoMedia                  MediaAsset? @relation("SiteLogo", fields: [logoMediaId], references: [id], onDelete: SetNull)
+  whatsappNumber             String   @default("237673428508")
+  phone                      String?
+  email                      String?
+  serviceAreasJson           String   @default("[\"Douala\",\"Yaoundé\",\"Buea\",\"Limbe\"]")
+  currency                   String   @default("XAF")
+  locale                     String   @default("en-CM")
+  timezone                   String   @default("Africa/Douala")
+  businessHours              String?
+  socialLinksJson            String   @default("{}")
+  heroHeadline               String   @default("Find the right stay without endless searching")
+  heroSubheadline            String   @default("Browse curated rooms, studios, apartments, hotels, and guest houses—or message us directly on WhatsApp with your dates and budget.")
+  heroCtaLabel               String   @default("Message Us on WhatsApp")
+  heroPosterMediaId          String?
+  heroPosterMedia            MediaAsset? @relation("HeroPoster", fields: [heroPosterMediaId], references: [id], onDelete: SetNull)
+  heroVideoUrl               String?
+  trustHighlightsJson        String   @default("[]")
+  howItWorksStepsJson        String   @default("[]")
+  aboutCopy                  String   @default("")
+  feesPolicyCopy             String   @default("")
+  privacyNoticeCopy          String   @default("")
+  foodFulfillmentOptionsJson String   @default("{\"pickup\":true,\"delivery\":true}")
+  showUnavailableListings    Boolean  @default(false)
+  testimonialsEnabled        Boolean  @default(false)
+  analyticsEnabled           Boolean  @default(false)
+  seoTitle                   String?
+  seoDescription             String?
+  ogImageMediaId             String?
+  ogImageMedia               MediaAsset? @relation("OgImage", fields: [ogImageMediaId], references: [id], onDelete: SetNull)
+  updatedAt                  DateTime @updatedAt
+}
+
+model MediaAsset {
+  id           String   @id @default(cuid())
+  storageKey   String   @unique
+  url          String
+  mimeType     String
+  sizeBytes    Int
+  width        Int?
+  height       Int?
+  altText      String   @default("")
+  createdAt    DateTime @default(now())
+
+  listingImages ListingImage[]
+  foodItems     FoodItem[]
+  testimonials  Testimonial[]
+  siteLogos     SiteSettings[] @relation("SiteLogo")
+  heroPosters   SiteSettings[] @relation("HeroPoster")
+  ogImages      SiteSettings[] @relation("OgImage")
+}
+
+model AccommodationListing {
+  id                    String    @id @default(cuid())
+  slug                  String    @unique
+  title                 String
+  propertyType          String    @default("apartment") // room | studio | apartment | hotel | guest_house | other
+  status                String    @default("draft") // draft | published | archived
+  availability          String    @default("unknown") // available | limited | unavailable | unknown
+  featured              Boolean   @default(false)
+  sortOrder             Int       @default(0)
+  locationName          String    @default("")
+  privateAddress        String?
+  exposeExactAddress    Boolean   @default(false)
+  priceAmount           Float?
+  priceCurrency         String    @default("XAF")
+  priceUnit             String    @default("night") // night | week | month | stay | call_for_price
+  feesNote              String?
+  description           String    @default("")
+  guestCapacity         Int?
+  bedrooms              Int?
+  bathrooms             Int?
+  amenitiesJson         String    @default("[]")
+  houseNotesJson        String    @default("[]")
+  publishedAt           DateTime?
+  availabilityUpdatedAt DateTime  @default(now())
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  images ListingImage[]
+
+  @@index([status, availability])
+  @@index([featured, sortOrder])
+}
+
+model ListingImage {
+  id              String @id @default(cuid())
+  listingId       String
+  mediaId         String
+  altTextOverride String?
+  sortOrder       Int    @default(0)
+
+  listing AccommodationListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  media   MediaAsset           @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@index([listingId, sortOrder])
+}
+
+model FoodItem {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  status        String   @default("draft") // draft | published | archived
+  availability  String   @default("available") // available | limited | unavailable
+  featured      Boolean  @default(false)
+  category      String   @default("Main Dishes")
+  description   String   @default("")
+  priceAmount   Float?
+  priceCurrency String   @default("XAF")
+  portionSize   String?
+  imageMediaId  String?
+  imageMedia    MediaAsset? @relation(fields: [imageMediaId], references: [id], onDelete: SetNull)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([status, availability])
+  @@index([category, sortOrder])
+}
+
+model Testimonial {
+  id            String      @id @default(cuid())
+  quote         String
+  displayName   String
+  avatarMediaId String?
+  avatarMedia   MediaAsset? @relation(fields: [avatarMediaId], references: [id], onDelete: SetNull)
+  approved      Boolean     @default(false)
+  sortOrder     Int         @default(0)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String         @default("Administrator")
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  sessions     AdminSession[]
+}
+
+model AdminSession {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  entityType String
+  entityId   String
+  summary    String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

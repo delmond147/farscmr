@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7DFD3"/>
+      <stop offset="50%" stop-color="#D5C8B5"/>
+      <stop offset="100%" stop-color="#B9A78E"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F2EA"/>
+      <stop offset="100%" stop-color="#E5DDD0"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C8B49A"/>
+      <stop offset="100%" stop-color="#A68E71"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#wall)"/>
+  <!-- Architectural sunlit panoramic window -->
+  <rect x="640" y="90" width="840" height="580" rx="8" fill="url(#sky)"/>
+  <line x1="920" y1="90" x2="920" y2="670" stroke="#F6F2EA" stroke-width="14"/>
+  <line x1="1200" y1="90" x2="1200" y2="670" stroke="#F6F2EA" stroke-width="14"/>
+  <!-- Soft architectural hills outside -->
+  <path d="M640 530 Q840 450 1060 510 T1480 480 L1480 670 L640 670 Z" fill="#8EA096" opacity="0.55"/>
+  <path d="M640 590 Q940 540 1240 580 T1480 560 L1480 670 L640 670 Z" fill="#5D746B" opacity="0.45"/>
+  <!-- Warm timber floor -->
+  <polygon points="0,710 1600,670 1600,1000 0,1000" fill="url(#floor)"/>
+  <!-- Sunbeam across floor -->
+  <polygon points="680,670 1440,670 1180,1000 320,1000" fill="#FFF9EE" opacity="0.28"/>
+  <!-- Minimalist architectural sofa -->
+  <rect x="150" y="610" width="660" height="150" rx="22" fill="#EDE6DA"/>
+  <rect x="180" y="545" width="600" height="85" rx="18" fill="#DFD5C5"/>
+  <rect x="130" y="585" width="55" height="175" rx="14" fill="#D5C8B5"/>
+  <rect x="775" y="585" width="55" height="175" rx="14" fill="#D5C8B5"/>
+  <!-- Accent pillows -->
+  <rect x="215" y="560" width="95" height="75" rx="14" fill="#1E3A34"/>
+  <rect x="650" y="565" width="85" height="70" rx="14" fill="#A06B43"/>
+  <!-- Sculptural coffee table -->
+  <ellipse cx="520" cy="835" rx="200" ry="38" fill="#2C2824"/>
+  <rect x="440" y="855" width="26" height="58" rx="6" fill="#2C2824"/>
+  <rect x="575" y="855" width="26" height="58" rx="6" fill="#2C2824"/>
+  <!-- Indoor olive plant -->
+  <ellipse cx="1360" cy="790" rx="68" ry="20" fill="#8C745A" opacity="0.4"/>
+  <rect x="1315" y="685" width="90" height="105" rx="18" fill="#D4C7B4"/>
+  <path d="M1360 685 C1355 560 1320 500 1280 460" stroke="#4D6659" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M1360 685 C1370 550 1405 490 1440 445" stroke="#3F584C" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="1290" cy="465" r="46" fill="#5D7B6C" opacity="0.88"/>
+  <circle cx="1365" cy="435" r="54" fill="#3E5C4E" opacity="0.9"/>
+  <circle cx="1430" cy="475" r="44" fill="#6F8C7C" opacity="0.85"/>
+  <!-- Framed wall art -->
+  <rect x="240" y="180" width="260" height="300" rx="4" fill="#FBF8F2" stroke="#2D2926" stroke-width="6"/>
+  <circle cx="370" cy="315" r="68" fill="#C9A27E" opacity="0.85"/>
+  <path d="M275 430 Q370 340 465 430" fill="#1E3A34" opacity="0.85"/>
+</svg>
