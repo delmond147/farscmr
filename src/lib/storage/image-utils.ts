@@ -1,4 +1,4 @@
-export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // 4 MB (fits safely under Vercel's 4.5 MB request body limit)
 
 export const ALLOWED_IMAGE_MIMES = [
   "image/jpeg",

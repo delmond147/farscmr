@@ -81,7 +81,7 @@ export function MediaLibraryManager({ items }: { items: MediaLibraryRow[] }) {
           Upload Image
         </h2>
         <p className="mt-1 text-xs text-muted">
-          Supported formats: JPEG, PNG, WebP, GIF (max 5 MB). Provide meaningful
+          Supported formats: JPEG, PNG, WebP, GIF (max 4 MB). Provide meaningful
           alt text describing the photo for screen readers and SEO.
         </p>
 

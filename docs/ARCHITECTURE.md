@@ -4,8 +4,8 @@
 
 - **Framework:** Next.js (App Router) + React + TypeScript + Tailwind CSS v4
   - Single deployable full-stack codebase serving SEO-friendly server-rendered public routes, Server Actions, API Route Handlers, and the protected Admin CMS.
-- **Database & ORM:** Prisma ORM (SQLite in local dev, PostgreSQL in production)
-  - Zero-friction local setup (`file:./dev.db`) with strict schema typing and portable column types (string statuses and JSON string fields rather than vendor-specific enums) so migrating to PostgreSQL only requires switching the `datasource` provider and `DATABASE_URL`.
+- **Database & ORM:** Prisma ORM (PostgreSQL — ready for Vercel with Prisma Postgres, Neon, or Supabase)
+  - Uses portable column types (string statuses and JSON string fields rather than vendor-specific enums) and automatically prefers `DATABASE_URL_POOLED` at runtime when available while Prisma CLI commands use `DATABASE_URL`.
 - **Media Storage:** Pluggable `StorageAdapter` (`src/lib/storage/index.ts`)
   - Defaults to `LocalStorageAdapter` (`storage/uploads/`, served through `/api/media/[...key]` with strict path-traversal and `X-Content-Type-Options: nosniff` headers).
   - Switchable to any S3-compatible bucket (AWS S3, Cloudflare R2, MinIO) via `STORAGE_PROVIDER="s3"`.
@@ -20,7 +20,7 @@
   - `draft` and `archived` records are never returned to public pages.
   - `privateAddress` is never exposed unless `exposeExactAddress === true` is explicitly opted in by the administrator.
   - `AdminUser`, `AdminSession`, and `AdminAuditLog` are never queried by public routes.
-- **Input & Upload Validation:** Shared Zod schemas (`src/lib/validation/schemas.ts`) validate both client and server payloads and strip raw HTML tags. Uploads validate file size (max 5 MB) and file magic bytes (`src/lib/storage/image-utils.ts`) rather than trusting filenames or client-supplied MIME headers.
+- **Input & Upload Validation:** Shared Zod schemas (`src/lib/validation/schemas.ts`) validate both client and server payloads and strip raw HTML tags. Uploads validate file size (max 4 MB to fit under Vercel's 4.5 MB request body limit) and file magic bytes (`src/lib/storage/image-utils.ts`) rather than trusting filenames or client-supplied MIME headers.
 - **Analytics Privacy Guardrail:** `src/lib/analytics.ts` enforces a strict allowlist (`inquiryType`, `targetId`, `category`, `propertyType`, `resultCount`) so visitor message text, search notes, or personal data can never be emitted. Events only fire when `SiteSettings.analyticsEnabled` is true **and** the visitor has granted consent.
 
 ## 3. Caching & Revalidation Behavior

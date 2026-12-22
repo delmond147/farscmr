@@ -580,7 +580,7 @@ export function ListingForm({
                   Photos & Alt Text
                 </h2>
                 <p className="text-xs text-muted">
-                  JPEG, PNG, WebP, or GIF up to 5 MB. Landscape 3:2 or 16:10
+                  JPEG, PNG, WebP, or GIF up to 4 MB. Landscape 3:2 or 16:10
                   recommended. First image is the cover photo.
                 </p>
               </div>

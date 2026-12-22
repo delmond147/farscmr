@@ -6,7 +6,8 @@ Copy `.env.example` to `.env` for local development or configure these variables
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
-| `DATABASE_URL` | Yes | SQLite path for dev (`file:./dev.db`) or PostgreSQL URL for production (`postgresql://user:pass@host:5432/db`). |
+| `DATABASE_URL` | Yes | PostgreSQL connection string (`postgresql://user:pass@host:5432/db`). Used by Prisma CLI and as the runtime fallback. |
+| `DATABASE_URL_POOLED` | No | Optional pooled PostgreSQL connection string (e.g., Prisma Postgres on Vercel). Automatically preferred at runtime when set. |
 | `NEXT_PUBLIC_SITE_URL` | Yes | Canonical public URL (e.g. `https://yourdomain.com`), used for SEO metadata, sitemap, and listing links inside WhatsApp messages. |
 | `AUTH_SECRET` | Yes | Random secret (32+ chars) used to sign admin session tokens. Rotate if compromised. |
 | `ADMIN_SEED_EMAIL` | Seed only | Initial admin email used by `npm run db:seed` if no admin exists yet. |
@@ -41,11 +42,12 @@ This CLI recovery workflow avoids unauthenticated password-reset links and works
 
 ## 4. Production Deployment
 
-### Option A: Managed Node / Serverless (e.g., Vercel + Managed PostgreSQL + Cloudflare R2/S3)
-1. Update `provider = "postgresql"` in `prisma/schema.prisma` and generate Prisma migrations (`npx prisma migrate deploy` during release).
-2. Set `STORAGE_PROVIDER="s3"` and configure R2/S3 credentials so uploaded media persists outside ephemeral app instances.
-3. Configure HTTPS, custom domain, `NEXT_PUBLIC_SITE_URL`, and a strong `AUTH_SECRET`.
-4. Provision the production administrator with `npm run admin:reset-password`.
+### Option A: Vercel + Managed PostgreSQL + Cloudflare R2/S3
+1. Provision a PostgreSQL database (e.g., **Prisma Postgres**, Neon, or Supabase) and set `DATABASE_URL` (and `DATABASE_URL_POOLED` if provided). The schema is already configured for `provider = "postgresql"` and `package.json` runs `prisma generate` on `postinstall`.
+2. Push the schema (`npx prisma db push`) or generate and apply migrations (`npx prisma migrate deploy`) against your production `DATABASE_URL`.
+3. Set `STORAGE_PROVIDER="s3"` and configure R2/S3 credentials so uploaded media persists outside ephemeral function instances. (Direct uploads via `/api/admin/upload` are capped at 4 MB to fit Vercel's 4.5 MB request body limit.)
+4. Configure HTTPS, custom domain, `NEXT_PUBLIC_SITE_URL`, and a strong `AUTH_SECRET`.
+5. Provision the production administrator with `npm run admin:reset-password` (or run `npm run db:seed` once on a fresh database).
 
 ### Option B: Self-Hosted VPS / Docker
 1. Mount persistent volumes for the PostgreSQL data directory (or SQLite file if single-instance) and `storage/uploads/`.
@@ -64,7 +66,7 @@ This CLI recovery workflow avoids unauthenticated password-reset links and works
    - Enter the real business WhatsApp number in international format with country code (digits only, e.g., `2348012345678` or `447700900123`). Verify the green `Valid wa.me target` preview before saving.
 2. **Managing Stays (`/admin/listings`):**
    - Click **New listing**, enter a title, and save as **Draft** at any time.
-   - Upload photos (JPEG/PNG/WebP/GIF up to 5 MB), reorder with arrows so the best exterior/interior photo is first, and write descriptive alt text.
+   - Upload photos (JPEG/PNG/WebP/GIF up to 4 MB), reorder with arrows so the best exterior/interior photo is first, and write descriptive alt text.
    - Use **Preview listing** to inspect the exact customer view before publishing.
    - Click **Save & Publish** once location/area and price (or "Contact for price") are filled in.
    - Keep availability up to date from the quick dropdown (`Available`, `Limited`, `Unavailable`, `Confirm availability`). Archive obsolete stays instead of permanently deleting them so they can be restored if needed.
