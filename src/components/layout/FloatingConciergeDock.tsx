@@ -104,12 +104,8 @@ export function FloatingConciergeDock({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  </span>
                   <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-champagne">
-                    Live WhatsApp Concierge
+                    WhatsApp Concierge
                   </span>
                 </div>
                 <h2
@@ -245,12 +241,8 @@ export function FloatingConciergeDock({
         aria-label={chatOpen ? "Close live WhatsApp chat" : "Open live WhatsApp chat"}
         className="group flex items-center gap-2.5 rounded-full border border-white/25 bg-whatsapp px-4 py-3 text-xs font-semibold tracking-wide text-white shadow-[0_18px_40px_-10px_rgba(18,140,126,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-whatsapp-hover sm:px-5"
       >
-        <span className="relative flex h-2 w-2 shrink-0">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-200 opacity-80" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-        </span>
         <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">Live WhatsApp Chat</span>
+        <span className="hidden sm:inline">WhatsApp Chat</span>
         <span className="sm:hidden">WhatsApp</span>
       </button>
     </div>

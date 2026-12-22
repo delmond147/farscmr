@@ -162,10 +162,6 @@ export default async function HomePage() {
             </div>
 
             <div className="hidden items-center gap-2 rounded-full border border-white/20 bg-[#0b0920]/45 px-4 py-1.5 text-xs font-medium text-indigo-50 shadow-xs backdrop-blur-md sm:inline-flex">
-              <span
-                className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
-                aria-hidden="true"
-              />
               <span>Stays &amp; Fresh Food · Direct WhatsApp Concierge</span>
             </div>
           </Reveal>

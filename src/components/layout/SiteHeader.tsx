@@ -128,10 +128,6 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
               }
               className="btn-indigo-luxury hidden items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 sm:inline-flex"
             >
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
-                aria-hidden="true"
-              />
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>WhatsApp Us</span>
             </a>
