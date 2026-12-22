@@ -150,9 +150,9 @@ async function main() {
       locale: "en-CM",
       timezone: "Africa/Douala",
       businessHours: "Daily, 08:00 – 20:00",
-      heroHeadline: "Discover Spaces That Feel Like Home",
+      heroHeadline: "Quality Stays & Fresh Meals Across Cameroon",
       heroSubheadline:
-        "Browse handpicked rooms, studios, apartments, hotels, and guest houses across Cameroon—or message us directly on WhatsApp.",
+        "Skip the endless searching. We connect you with curated rooms, studios, apartments, hotels, and guest houses—and serve freshly prepared meals—all confirmed directly on WhatsApp.",
       heroPosterMediaId: mediaByKey.get("images/hero-villa.jpg") ?? null,
       serviceAreasJson: JSON.stringify(["Douala", "Yaoundé", "Buea", "Limbe"]),
       aboutCopy: DEFAULT_ABOUT_COPY,
@@ -177,9 +177,9 @@ async function main() {
       timezone: "Africa/Douala",
       businessHours: "Daily, 08:00 – 20:00",
       socialLinksJson: JSON.stringify({}),
-      heroHeadline: "Discover Spaces That Feel Like Home",
+      heroHeadline: "Quality Stays & Fresh Meals Across Cameroon",
       heroSubheadline:
-        "Browse handpicked rooms, studios, apartments, hotels, and guest houses across Cameroon—or message us directly on WhatsApp.",
+        "Skip the endless searching. We connect you with curated rooms, studios, apartments, hotels, and guest houses—and serve freshly prepared meals—all confirmed directly on WhatsApp.",
       heroCtaLabel: "Message Us on WhatsApp",
       heroPosterMediaId: mediaByKey.get("images/hero-villa.jpg") ?? null,
       heroVideoUrl: null,

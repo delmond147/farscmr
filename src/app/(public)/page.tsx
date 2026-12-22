@@ -142,11 +142,11 @@ export default async function HomePage() {
             videoUrl={settings.heroVideoUrl}
           />
 
-          {/* Top Row: Eyebrow pill + Live Cameroon Concierge status */}
+          {/* Top Row: Welcome eyebrow pill + Live Concierge status */}
           <div className="animate-reveal relative z-10 flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-xs backdrop-blur-md">
               <Home className="h-3.5 w-3.5 text-champagne" aria-hidden="true" />
-              <span>Browse · Request · Settle In</span>
+              <span>Welcome to Fast and Reliable Service Cameroon</span>
             </div>
 
             <div className="hidden items-center gap-2 rounded-full border border-white/20 bg-[#0b0920]/45 px-4 py-1.5 text-xs font-medium text-indigo-50 shadow-xs backdrop-blur-md sm:inline-flex">
@@ -154,7 +154,7 @@ export default async function HomePage() {
                 className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
                 aria-hidden="true"
               />
-              <span>Cameroon Stays &amp; Food · Direct WhatsApp Concierge</span>
+              <span>Stays &amp; Fresh Food · Direct WhatsApp Concierge</span>
             </div>
           </div>
 

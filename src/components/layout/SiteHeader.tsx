@@ -72,7 +72,7 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
               </span>
             </span>
             <span className="hidden truncate text-[11px] font-medium tracking-wide text-muted sm:block">
-              FastAndReliableServiceCameroon
+              Fast And Reliable Service Cameroon
             </span>
           </span>
         </Link>

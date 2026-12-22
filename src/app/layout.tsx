@@ -9,24 +9,24 @@ export async function generateMetadata(): Promise<Metadata> {
   const title =
     settings?.seoTitle ||
     settings?.businessName ||
-    "FastAndReliableServiceCameroon (FARScmr)";
+    "Fast And Reliable ServiceCameroon (FARScmr)";
   const description =
     settings?.seoDescription ||
     settings?.tagline ||
-    "Browse curated stays and freshly prepared food items and inquire directly via WhatsApp.";
+    "Welcome to Fast & Reliable Service Cameroon. We help you source for guest houses, hotels, apartments, studios, RTK. No need to spend months searching ever!";
 
   return {
     metadataBase: new URL(siteUrl),
     title: {
       default: title,
-      template: `%s | ${settings?.businessName || "FastAndReliableServiceCameroon (FARScmr)"}`,
+      template: `%s | ${settings?.businessName || "Fast And Reliable ServiceCameroon (FARScmr)"}`,
     },
     description,
     openGraph: {
       title,
       description,
       type: "website",
-      siteName: settings?.businessName || "FastAndReliableServiceCameroon (FARScmr)",
+      siteName: settings?.businessName || "Fast And Reliable ServiceCameroon (FARScmr)",
       images: settings?.ogImage?.url
         ? [{ url: settings.ogImage.url, alt: settings.ogImage.altText || title }]
         : settings?.heroPoster?.url

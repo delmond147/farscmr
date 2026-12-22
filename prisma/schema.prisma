@@ -24,8 +24,8 @@ model SiteSettings {
   timezone                   String   @default("Africa/Douala")
   businessHours              String?
   socialLinksJson            String   @default("{}")
-  heroHeadline               String   @default("Find the right stay without endless searching")
-  heroSubheadline            String   @default("Browse curated rooms, studios, apartments, hotels, and guest houses—or message us directly on WhatsApp with your dates and budget.")
+  heroHeadline               String   @default("Quality Stays & Fresh Meals Across Cameroon")
+  heroSubheadline            String   @default("Skip the endless searching. We connect you with curated rooms, studios, apartments, hotels, and guest houses—and serve freshly prepared meals—all confirmed directly on WhatsApp.")
   heroCtaLabel               String   @default("Message Us on WhatsApp")
   heroPosterMediaId          String?
   heroPosterMedia            MediaAsset? @relation("HeroPoster", fields: [heroPosterMediaId], references: [id], onDelete: SetNull)
