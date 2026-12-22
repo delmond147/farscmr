@@ -3,6 +3,7 @@ import { getPublicFoodItems, getPublicSiteSettings } from "@/lib/data/public";
 import { buildGeneralInquiryMessage } from "@/lib/whatsapp";
 import { FoodMenuGrid } from "@/components/food/FoodMenuGrid";
 import { WhatsAppAction } from "@/components/whatsapp/WhatsAppAction";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,10 @@ export default async function FoodPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <Reveal
+        trigger="mount"
+        className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+      >
         <div className="max-w-2xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-violet">
             Kitchen &amp; Menu
@@ -58,7 +62,7 @@ export default async function FoodPage() {
             showDisclosure={false}
           />
         </div>
-      </div>
+      </Reveal>
 
       <div className="mt-10">
         <FoodMenuGrid

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Search, UtensilsCrossed, X } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { formatMoney } from "@/lib/format";
@@ -145,28 +146,43 @@ export function FoodMenuGrid({
           </p>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => {
-            const img = item.image ?? {
-              id: "food-fallback",
-              url: "/images/food-rice-chicken.jpg",
-              altText: item.name,
-              width: 1000,
-              height: 750,
-            };
+        <motion.div
+          layout
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout">
+            {filtered.map((item, idx) => {
+              const img = item.image ?? {
+                id: "food-fallback",
+                url: "/images/food-rice-chicken.jpg",
+                altText: item.name,
+                width: 1000,
+                height: 750,
+              };
 
-            const statusPill =
-              item.availability === "unavailable"
-                ? "border-stone-300/60 bg-stone-900/75 text-stone-100"
-                : item.availability === "limited"
-                  ? "border-rose-200/50 bg-[#4c1d33]/80 text-rose-50"
-                  : "border-emerald-200/50 bg-[#0d3b2b]/80 text-emerald-50";
+              const statusPill =
+                item.availability === "unavailable"
+                  ? "border-stone-300/60 bg-stone-900/75 text-stone-100"
+                  : item.availability === "limited"
+                    ? "border-rose-200/50 bg-[#4c1d33]/80 text-rose-50"
+                    : "border-emerald-200/50 bg-[#0d3b2b]/80 text-emerald-50";
 
-            return (
-              <article
-                key={item.id}
-                className="shadow-card group flex flex-col overflow-hidden rounded-[24px] border border-border-subtle bg-surface p-3 transition-all duration-300 hover:-translate-y-1 hover:border-violet/30 hover:shadow-card-hover"
-              >
+              return (
+                <motion.article
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  whileHover={{ y: -4 }}
+                  transition={{
+                    duration: 0.48,
+                    delay: Math.min(idx * 0.06, 0.3),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="shadow-card group flex flex-col overflow-hidden rounded-[24px] border border-border-subtle bg-surface p-3 transition-colors duration-300 hover:border-violet/30 hover:shadow-card-hover"
+                >
                 <div className="relative overflow-hidden rounded-[18px] bg-canvas-warm aspect-[4/3]">
                   <img
                     src={img.url}
@@ -234,24 +250,36 @@ export function FoodMenuGrid({
                     </div>
                   </div>
                 </div>
-              </article>
-            );
-          })}
-        </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       )}
 
       {/* Per-item WhatsApp food inquiry modal */}
-      {activeItem && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e0c26]/65 p-4 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="food-order-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setActiveItem(null);
-          }}
-        >
-          <div className="w-full max-w-md rounded-3xl border border-border-subtle bg-surface p-6 shadow-2xl">
+      <AnimatePresence>
+        {activeItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e0c26]/65 p-4 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="food-order-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setActiveItem(null);
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              className="w-full max-w-md rounded-3xl border border-border-subtle bg-surface p-6 shadow-2xl"
+            >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-violet">
@@ -400,9 +428,10 @@ export function FoodMenuGrid({
               Order acceptance, final cost, and fulfillment timing are confirmed
               directly in WhatsApp.
             </p>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

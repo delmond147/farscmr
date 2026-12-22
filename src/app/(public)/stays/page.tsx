@@ -11,6 +11,11 @@ import {
   type StaysFilterState,
 } from "@/components/listings/StaysFilterBar";
 import { WhatsAppAction } from "@/components/whatsapp/WhatsAppAction";
+import {
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -83,7 +88,7 @@ export default async function StaysPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="max-w-3xl">
+      <Reveal trigger="mount" className="max-w-3xl">
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-violet">
           Stays Catalogue
         </p>
@@ -95,9 +100,9 @@ export default async function StaysPage({
           availability, viewings, and rates are confirmed directly with the agent on
           WhatsApp.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="mt-8">
+      <Reveal trigger="mount" delay={0.1} className="mt-8">
         <StaysFilterBar
           initial={filterState}
           availableAmenities={availableAmenities}
@@ -105,7 +110,7 @@ export default async function StaysPage({
           analyticsEnabled={settings.analyticsEnabled}
           resultCount={listings.length}
         />
-      </div>
+      </Reveal>
 
       {listings.length === 0 ? (
         <div className="shadow-card mt-8 rounded-[26px] border border-border-subtle bg-surface p-10 text-center">
@@ -130,15 +135,13 @@ export default async function StaysPage({
           </div>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGroup className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {listings.map((listing) => (
-            <ListingCard
-              key={listing.id}
-              listing={listing}
-              settings={settings}
-            />
+            <StaggerItem key={listing.id} className="h-full">
+              <ListingCard listing={listing} settings={settings} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       )}
     </div>
   );

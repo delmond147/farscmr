@@ -27,6 +27,12 @@ import { HeroSearchPanel } from "@/components/hero/HeroSearchPanel";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { FoodMenuGrid } from "@/components/food/FoodMenuGrid";
 import { WhatsAppAction } from "@/components/whatsapp/WhatsAppAction";
+import {
+  ParallaxFrame,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -143,7 +149,13 @@ export default async function HomePage() {
           />
 
           {/* Top Row: Welcome eyebrow pill + Live Concierge status */}
-          <div className="animate-reveal relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <Reveal
+            trigger="mount"
+            direction="down"
+            distance={14}
+            duration={0.55}
+            className="relative z-10 flex flex-wrap items-center justify-between gap-3"
+          >
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-xs backdrop-blur-md">
               <Home className="h-3.5 w-3.5 text-champagne" aria-hidden="true" />
               <span>Welcome to Fast and Reliable Service Cameroon</span>
@@ -156,10 +168,15 @@ export default async function HomePage() {
               />
               <span>Stays &amp; Fresh Food · Direct WhatsApp Concierge</span>
             </div>
-          </div>
+          </Reveal>
 
           {/* Center-Left Editorial Headline Block */}
-          <div className="animate-reveal-delay-1 relative z-10 my-8 max-w-2xl lg:my-10">
+          <Reveal
+            trigger="mount"
+            delay={0.12}
+            duration={0.65}
+            className="relative z-10 my-8 max-w-2xl lg:my-10"
+          >
             <h1 className="font-serif text-4xl font-semibold leading-[1.03] tracking-[-0.02em] text-white drop-shadow-xs sm:text-6xl lg:text-[64px]">
               {renderHeroHeadline(settings.heroHeadline)}
             </h1>
@@ -184,12 +201,17 @@ export default async function HomePage() {
                 Food Menu
               </Link>
             </div>
-          </div>
+          </Reveal>
 
           {/* Bottom Floating Concierge Search Panel */}
-          <div className="animate-reveal-delay-2 relative z-10 mt-4">
+          <Reveal
+            trigger="mount"
+            delay={0.24}
+            duration={0.65}
+            className="relative z-10 mt-4"
+          >
             <HeroSearchPanel settings={settings} />
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -198,43 +220,42 @@ export default async function HomePage() {
         aria-label="Service highlights"
         className="mx-auto max-w-7xl px-4 pt-9 sm:px-6 lg:px-8"
       >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {highlightCards.map((item, idx) => {
             const style = HIGHLIGHT_STYLES[idx % HIGHLIGHT_STYLES.length];
             const Icon = style.icon;
             return (
-              <div
-                key={item.title}
-                className="shadow-card group relative flex items-start gap-4 rounded-[22px] border border-border-subtle bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/25 hover:shadow-card-hover"
-              >
-                <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${style.bg} ${style.text} ${style.ring}`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-semibold text-muted/65">
-                      0{idx + 1}
-                    </span>
-                    <h2 className="text-sm font-bold tracking-tight text-ink">
-                      {item.title}
-                    </h2>
+              <StaggerItem key={item.title} liftOnHover className="h-full">
+                <div className="shadow-card group relative flex h-full items-start gap-4 rounded-[22px] border border-border-subtle bg-surface p-5 transition-colors duration-300 hover:border-violet/25 hover:shadow-card-hover">
+                  <span
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${style.bg} ${style.text} ${style.ring}`}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] font-semibold text-muted/65">
+                        0{idx + 1}
+                      </span>
+                      <h2 className="text-sm font-bold tracking-tight text-ink">
+                        {item.title}
+                      </h2>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                      {item.description}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                    {item.description}
-                  </p>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </section>
 
       {/* 3. "Why Choose FARScmr" Asymmetric Editorial Split Section */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+          <Reveal direction="left" className="lg:col-span-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-violet">
               Why Choose FARScmr
             </p>
@@ -286,19 +307,21 @@ export default async function HomePage() {
                 </a>
               )}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7">
+          <Reveal direction="right" delay={0.1} className="lg:col-span-7">
             <div className="shadow-card relative overflow-hidden rounded-[30px] border border-border-subtle bg-surface p-3">
               <div className="relative overflow-hidden rounded-[22px] aspect-[16/10] bg-canvas-warm">
-                <img
-                  src="/images/why-choose-living.jpg"
-                  alt="Bright sunlit contemporary living room interior"
-                  width={1600}
-                  height={1000}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
+                <ParallaxFrame strength={26} className="h-full w-full">
+                  <img
+                    src="/images/why-choose-living.jpg"
+                    alt="Bright sunlit contemporary living room interior"
+                    width={1600}
+                    height={1000}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </ParallaxFrame>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0e0c26]/60 to-transparent"
@@ -316,7 +339,7 @@ export default async function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -325,7 +348,7 @@ export default async function HomePage() {
         className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12"
         aria-labelledby="featured-stays-heading"
       >
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-violet">
               Curated Portfolio
@@ -349,7 +372,7 @@ export default async function HomePage() {
             View All Stays
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
 
         {featuredStays.length === 0 ? (
           <div className="shadow-card mt-8 rounded-3xl border border-border-subtle bg-surface p-10 text-center">
@@ -373,15 +396,13 @@ export default async function HomePage() {
             </div>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGroup className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredStays.map((listing) => (
-              <ListingCard
-                key={listing.id}
-                listing={listing}
-                settings={settings}
-              />
+              <StaggerItem key={listing.id} className="h-full">
+                <ListingCard listing={listing} settings={settings} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         )}
       </section>
 
@@ -391,7 +412,7 @@ export default async function HomePage() {
         aria-labelledby="how-it-works-heading"
         className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
       >
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-violet">
             How It Works
           </p>
@@ -401,7 +422,7 @@ export default async function HomePage() {
           >
             Find Your Ideal Stay in <span className="italic text-violet">3 Easy Steps</span>
           </h2>
-        </div>
+        </Reveal>
 
         <ol className="relative mt-12 grid gap-6 md:grid-cols-3">
           {/* Connecting dashed line across desktop cards */}
@@ -414,35 +435,37 @@ export default async function HomePage() {
             const StepIcon = STEP_ICONS[idx % STEP_ICONS.length];
             const numLabel = String(step.step).padStart(2, "0");
             return (
-              <li
-                key={step.step}
-                className="shadow-card relative z-10 flex flex-col justify-between overflow-hidden rounded-[24px] border border-border-subtle bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/25 hover:shadow-card-hover"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent-soft p-1.5 ring-1 ring-violet/15">
-                    <span className="btn-violet-gradient flex h-full w-full items-center justify-center rounded-full text-white">
-                      <StepIcon className="h-5 w-5" aria-hidden="true" />
+              <li key={step.step} className="relative z-10 flex">
+                <Reveal
+                  delay={idx * 0.1}
+                  className="shadow-card flex h-full w-full flex-col justify-between overflow-hidden rounded-[24px] border border-border-subtle bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/25 hover:shadow-card-hover"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent-soft p-1.5 ring-1 ring-violet/15">
+                      <span className="btn-violet-gradient flex h-full w-full items-center justify-center rounded-full text-white">
+                        <StepIcon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="font-serif text-4xl font-semibold leading-none text-border-subtle"
+                    >
+                      {numLabel}
                     </span>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="font-serif text-4xl font-semibold leading-none text-border-subtle"
-                  >
-                    {numLabel}
-                  </span>
-                </div>
 
-                <div className="mt-5">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet">
-                    Step {numLabel}
-                  </span>
-                  <h3 className="mt-1 font-serif text-2xl font-semibold text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
-                    {step.description}
-                  </p>
-                </div>
+                  <div className="mt-5">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet">
+                      Step {numLabel}
+                    </span>
+                    <h3 className="mt-1 font-serif text-2xl font-semibold text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+                      {step.description}
+                    </p>
+                  </div>
+                </Reveal>
               </li>
             );
           })}
@@ -454,7 +477,7 @@ export default async function HomePage() {
         className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12"
         aria-labelledby="food-highlight-heading"
       >
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-violet">
               FARScmr Kitchen
@@ -478,7 +501,7 @@ export default async function HomePage() {
             View Full Menu
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="mt-8">
           <FoodMenuGrid
@@ -496,7 +519,7 @@ export default async function HomePage() {
           aria-labelledby="testimonials-heading"
           className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
         >
-          <div className="text-center">
+          <Reveal className="text-center">
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-violet">
               Client Stories
             </p>
@@ -506,42 +529,47 @@ export default async function HomePage() {
             >
               What Our Clients Say
             </h2>
-          </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          </Reveal>
+          <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
-              <blockquote
-                key={t.id}
-                className="shadow-card flex flex-col justify-between rounded-[24px] border border-border-subtle bg-surface p-6"
-              >
-                <div>
-                  <span
-                    aria-hidden="true"
-                    className="font-serif text-4xl leading-none text-champagne"
-                  >
-                    &ldquo;
-                  </span>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {t.quote}
-                  </p>
-                </div>
-                <footer className="mt-5 border-t border-border-subtle pt-4 text-sm font-bold text-ink">
-                  {t.displayName}
-                </footer>
-              </blockquote>
+              <StaggerItem key={t.id} liftOnHover className="h-full">
+                <blockquote className="shadow-card flex h-full flex-col justify-between rounded-[24px] border border-border-subtle bg-surface p-6">
+                  <div>
+                    <span
+                      aria-hidden="true"
+                      className="font-serif text-4xl leading-none text-champagne"
+                    >
+                      &ldquo;
+                    </span>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {t.quote}
+                    </p>
+                  </div>
+                  <footer className="mt-5 border-t border-border-subtle pt-4 text-sm font-bold text-ink">
+                    {t.displayName}
+                  </footer>
+                </blockquote>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </section>
       )}
 
       {/* 8. Bottom Rounded Noir-Indigo Concierge CTA Banner */}
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
-        <div className="bg-noir-indigo-mesh shadow-card relative overflow-hidden rounded-[32px] border border-white/10 px-6 py-11 text-white sm:px-10 sm:py-14">
-          <img
-            src="/images/hero-villa.jpg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-25 mix-blend-luminosity lg:block"
-          />
+        <Reveal>
+          <div className="bg-noir-indigo-mesh shadow-card relative overflow-hidden rounded-[32px] border border-white/10 px-6 py-11 text-white sm:px-10 sm:py-14">
+            <ParallaxFrame
+              strength={22}
+              className="pointer-events-none !absolute inset-y-0 right-0 hidden h-full w-1/2 lg:block"
+            >
+              <img
+                src="/images/hero-villa.jpg"
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover opacity-25 mix-blend-luminosity"
+              />
+            </ParallaxFrame>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0e0c26] via-[#1b174a]/85 to-transparent"
@@ -597,7 +625,8 @@ export default async function HomePage() {
               />
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getPublicSiteSettings } from "@/lib/data/public";
 import { formatWhatsAppDisplay } from "@/lib/whatsapp";
 import { ContactInquiryBuilder } from "@/components/contact/ContactInquiryBuilder";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export default async function ContactPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <div className="max-w-2xl">
+      <Reveal trigger="mount" className="max-w-2xl">
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-violet">
           Get in Touch
         </p>
@@ -29,14 +30,15 @@ export default async function ContactPage() {
           Tell us what kind of stay or food order you are looking for and
           continue directly in WhatsApp.
         </p>
-      </div>
+      </Reveal>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <Reveal trigger="mount" direction="left" delay={0.08} className="lg:col-span-7">
           <ContactInquiryBuilder settings={settings} />
-        </div>
+        </Reveal>
 
-        <aside className="space-y-4 lg:col-span-5">
+        <Reveal trigger="mount" direction="right" delay={0.14} className="lg:col-span-5">
+          <aside className="space-y-4">
           <div className="shadow-card overflow-hidden rounded-[26px] border border-border-subtle bg-surface">
             <div
               aria-hidden="true"
@@ -122,7 +124,8 @@ export default async function ContactPage() {
               </ul>
             </div>
           </div>
-        </aside>
+          </aside>
+        </Reveal>
       </div>
     </div>
   );

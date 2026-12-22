@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Compass, Menu, MessageCircle, X } from "lucide-react";
 import type { PublicSiteSettings } from "@/lib/types";
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -99,7 +100,9 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
               >
                 {item.label}
                 {active && (
-                  <span
+                  <motion.span
+                    layoutId="nav-active-indicator"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-1 h-[2px] rounded-full bg-gradient-to-r from-violet to-champagne"
                   />
@@ -158,12 +161,17 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
         </div>
       </div>
 
-      {menuOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
-          className="border-t border-border-subtle bg-surface/98 px-4 pb-6 pt-3 backdrop-blur-xl lg:hidden"
-        >
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-nav-drawer"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-border-subtle bg-surface/98 px-4 pb-6 pt-3 backdrop-blur-xl lg:hidden"
+          >
           <ul className="space-y-1">
             {NAV_LINKS.map((item) => {
               const active =
@@ -221,8 +229,9 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
               </Link>
             )}
           </div>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
